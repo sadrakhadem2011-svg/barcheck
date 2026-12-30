@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "barcheck"
+description = "Find common problems in daily price CSV files"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dynamic = ["version"]
+
+[project.scripts]
+barcheck = "barcheck:main"
+
+[tool.setuptools]
+py-modules = ["barcheck"]
+
+[tool.setuptools.dynamic]
+version = { attr = "barcheck.__version__" }
